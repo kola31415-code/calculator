@@ -104,7 +104,7 @@ private class GraphView(context: android.content.Context) : View(context) {
         val path = Path()
         var started = false
         for (px in 0..width step 2) {
-            val mathX = (px - cx) / scale
+            val mathX = ((px - cx) / scale).toDouble()
             val value = runCatching { ExpressionParser(expression, mathX).parse() }.getOrNull()
             if (value == null || !value.isFinite() || abs(value) > 1e4) { started = false; continue }
             val py = cy - value.toFloat() * scale
