@@ -342,7 +342,7 @@ private class GraphView(context: android.content.Context) : View(context) {
         expressions.forEach { expression ->
             val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = expression.color
-                strokeWidth = dp(2.6f)
+                strokeWidth = dp(2.6f).toFloat()
                 style = Paint.Style.STROKE
                 strokeCap = Paint.Cap.ROUND
                 strokeJoin = Paint.Join.ROUND
@@ -486,7 +486,7 @@ private class ExpressionParser(private val source: String, private val x: Double
     private fun next() = tokens.getOrNull(position++) ?: error("Неожиданный конец выражения")
 
     private fun tokenize(input: String): List<String> {
-        val tokenPattern = Regex("[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+|[a-zA-Z]+|[+\\\\-*/^()]")
+        val tokenPattern = Regex("[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+|[a-zA-Z]+|[+\\-*/^()]")
         val result = mutableListOf<String>()
         var index = 0
         while (index < input.length) {
