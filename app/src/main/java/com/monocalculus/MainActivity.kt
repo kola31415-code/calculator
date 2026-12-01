@@ -145,7 +145,7 @@ class MainActivity : Activity() {
             val input = EditText(this).apply {
                 setText(initial)
                 textSize = 16f
-                singleLine = true
+                setSingleLine(true)
                 setTextColor(0xFF202A3A.toInt())
                 setHintTextColor(0xFF9AA4B3.toInt())
                 hint = "Например, cos(x)"
@@ -250,7 +250,7 @@ class MainActivity : Activity() {
 
 private class GraphView(context: android.content.Context) : View(context) {
     private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFE8ECF2.toInt(); strokeWidth = dp(1).toFloat() }
-    private val axisPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF667085.toInt(); strokeWidth = dp(1.4f) }
+    private val axisPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF667085.toInt(); strokeWidth = dp(1.4f).toFloat() }
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = 0xFF7B8798.toInt()
         textSize = dp(10).toFloat()
